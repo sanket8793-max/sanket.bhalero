@@ -49,7 +49,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 /* Header */
 .head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
 .eyebrow { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .75rem; }
-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 9vw, 5.5rem); line-height: .95; letter-spacing: .01em; text-transform: uppercase; margin: 0; text-wrap: balance; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: .95; letter-spacing: .01em; text-transform: uppercase; margin: 0; text-wrap: balance; }
 .role { font-size: 1.15rem; margin: 1rem 0 0; max-width: 34ch; }
 .role span { color: var(--muted); display: block; font-size: .95rem; margin-top: .25rem; }
 .block { background: var(--surface); border: 1px solid var(--fg); display: grid; }
@@ -103,6 +103,14 @@ button.copy:hover { background: var(--accent); color: var(--accent-ink); }
 .cta:hover { text-decoration: underline; }
 footer { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); }
 
+.who { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-end; }
+.who > div { flex: 1 1 15rem; min-width: 0; }
+.photo { width: 140px; height: 140px; object-fit: cover; border: 1px solid var(--fg); background: var(--surface); flex: none; display: block; }
+.logos { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .6rem; }
+.logo { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+.logo b { font-family: var(--font-mono); font-size: .8rem; font-weight: 500; color: var(--accent); }
+.logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 4px; }
+
 @media (max-width: 760px) {
   .head, .two { grid-template-columns: minmax(0, 1fr); }
   .job { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
@@ -120,17 +128,20 @@ img { max-width: 100%; }
 <body>
 <div class="wrap">
   <header class="head">
-    <div>
+    <div class="who">
+      <img class="photo" src="profile.jpg" alt="Sanket Bhalerao" width="140" height="140">
+      <div>
       <p class="eyebrow">Project engineering · Pune, India</p>
       <h1>Sanket Sunil Bhalerao</h1>
-      <p class="role">Project Engineer for Rotary Equipments.
+      <p class="role">Project Engineer for compressor packages, boilers and pressure equipment.
         <span>Senior Executive, Project Engineering at Burckhardt Compression India</span></p>
+      </div>
     </div>
     <dl class="block" aria-label="Key facts">
       <div><dt>Experience</dt><dd>11+ years</dd></div>
-      <div><dt>Equipment Handled</dt><dd>Compressor Packages, Boilers, HRSG, Pressure Vessels & Heat Exchangers</dd></div>
+      <div><dt>Equipment</dt><dd>Compressor packages, boilers, HRSG, pressure vessels</dd></div>
       <div><dt>Sectors</dt><dd>Petrochemical, oil &amp; gas, power, hydrogen</dd></div>
-      <div><dt>Clients Handled</dt><dd>EIL, Reliance, Linde, TOYO, Worley, Technip</dd></div>
+      <div><dt>Clients</dt><dd>EIL, Reliance</dd></div>
       <div><dt>Languages</dt><dd>English, Hindi, Marathi, Kannada</dd></div>
     </dl>
   </header>
@@ -144,7 +155,7 @@ img { max-width: 100%; }
     <h2 id="s-exp">Experience</h2>
 
     <article class="job">
-      <div class="when"><strong>Dec 2022 – Present</strong>Pune</div>
+      <div class="when"><div class="logos"><span class="logo"><b>BC</b><img src="logos/burckhardt.png" alt="Burckhardt Compression logo" onerror="this.remove()"></span></div><strong>Dec 2022 – Present</strong>Pune</div>
       <div>
         <h3>Senior Executive, Project Engineering</h3>
         <p class="co">Burckhardt Compression India Pvt. Ltd.</p>
@@ -160,7 +171,7 @@ img { max-width: 100%; }
     </article>
 
     <article class="job">
-      <div class="when"><strong>May 2022 – Dec 2022</strong>Navi Mumbai</div>
+      <div class="when"><div class="logos"><span class="logo"><b>KE</b><img src="logos/koch.png" alt="Koch Engineered Solutions logo" onerror="this.remove()"></span></div><strong>May 2022 – Dec 2022</strong>Navi Mumbai</div>
       <div>
         <h3>Project Engineer</h3>
         <p class="co">Koch Engineered Solutions India Pvt. Ltd.</p>
@@ -173,7 +184,7 @@ img { max-width: 100%; }
     </article>
 
     <article class="job">
-      <div class="when"><strong>Nov 2020 – May 2022</strong>Bangalore</div>
+      <div class="when"><div class="logos"><span class="logo"><b>MP</b><img src="logos/mitsubishi-power.png" alt="Mitsubishi Power logo" onerror="this.remove()"></span></div><strong>Nov 2020 – May 2022</strong>Bangalore</div>
       <div>
         <h3>Senior Engineer, Plant Engineering (HRSG &amp; Balance of Plant)</h3>
         <p class="co">Mitsubishi Power India Pvt. Ltd.</p>
@@ -187,7 +198,7 @@ img { max-width: 100%; }
     </article>
 
     <article class="job">
-      <div class="when"><strong>Apr 2019 – Nov 2020</strong>Pune</div>
+      <div class="when"><div class="logos"><span class="logo"><b>BC</b><img src="logos/burckhardt.png" alt="Burckhardt Compression logo" onerror="this.remove()"></span></div><strong>Apr 2019 – Nov 2020</strong>Pune</div>
       <div>
         <h3>Senior Executive, Project Engineering</h3>
         <p class="co">Burckhardt Compression India Pvt. Ltd.</p>
@@ -201,7 +212,7 @@ img { max-width: 100%; }
     </article>
 
     <article class="job">
-      <div class="when"><strong>Jun 2015 – Apr 2019</strong>Boiler design</div>
+      <div class="when"><div class="logos"><span class="logo"><b>AB</b><img src="logos/aryan-boilers.png" alt="Aryan Boilers logo" onerror="this.remove()"></span><span class="logo"><b>HT</b><img src="logos/hitech.png" alt="Hi-Tech Engineering logo" onerror="this.remove()"></span></div><strong>Jun 2015 – Apr 2019</strong>Boiler design</div>
       <div>
         <h3>Design Engineer, Boiler Design</h3>
         <p class="co">Aryan Boilers Pvt. Ltd. (Dec 2016 – Apr 2019) · Hi-Tech Engineering India Pvt. Ltd. (Jun 2015 – Dec 2016)</p>
@@ -218,6 +229,7 @@ img { max-width: 100%; }
 
   <section aria-labelledby="s-proj">
     <h2 id="s-proj">Selected projects</h2>
+
 
     <h3 class="sub">Compressor packages and hydrogen</h3>
     <div class="proj">
